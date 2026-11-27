@@ -26,4 +26,5 @@ jobs:
         with:
           name: hazir-exe
           path: dist/**
+
           
