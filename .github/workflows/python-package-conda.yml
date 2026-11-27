@@ -1,4 +1,4 @@
-name: Exe Olustur
+name: Build Exe
 
 on: [push]
 
@@ -7,24 +7,20 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Python Kur
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Kutuphaneleri Kur
+      - name: Install Dependencies
         run: |
           pip install -r requirements.txt
           pip install pyinstaller
-      - name: Ilk Derleme (main.py)
+      - name: Build Panel Exe
         shell: cmd
-        run: rmdir /s /q build dist 2>nul & pyinstaller main.py
-      - name: Ikinci Derleme (main.spec)
-        shell: cmd
-        run: rmdir /s /q build dist 2>nul & pyinstaller main.spec
-      - name: Exe Dosyasini Yukle
+        run: rmdir /s /q build dist 2>nul & pyinstaller --onefile --noconsole --uac-admin --clean main.py
+      - name: Upload Exe Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: hazir-exe
-          path: dist/**
-
+          name: panel-exe
+          path: dist/*.exe
           
